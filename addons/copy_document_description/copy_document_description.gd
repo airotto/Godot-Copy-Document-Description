@@ -40,6 +40,8 @@ func _on_node_added(node:Node) -> void:
 
 ## tooltip : 未公開のクラス EditorHelpBitTooltip
 func add_copy_button(tooltip_helper:EditorHelpBitToolTipHelper) -> void:
+	if not tooltip_helper.editor_help_bit:
+		return
 	if tooltip_helper.tooltip.has_meta(&"_triggered___plugin_copy_document_description"):return
 	tooltip_helper.tooltip.set_meta(&"_triggered___plugin_copy_document_description", true)
 	
